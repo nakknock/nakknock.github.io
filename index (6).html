@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  [설계 요약 · 렌더링 비노출]
+  · 레퍼런스 : Trading Economics (익숙한 패턴 활용 → 평가자 인지부하↓)
+  · 구조     : 폴더형 트리 — 전체(홈) → 프로젝트 클릭 → 상세(개요 고정형)
+  · 상세 동작: 개요에 전체 내용. 탭(문제 정의 및 해결/결과물/상세지표)은 해당 위치로 스크롤,
+               다운로드 탭은 드롭다운 메뉴. 모두 JS 없이 순수 HTML/CSS로 구현.
+  ============================================================================
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAKJUN | 노후 준비를 도와드리는 경제·IT 기획자</title>
+  <meta name="description" content="금융 도메인 경험을 IT 서비스 기획으로 확장하는 포트폴리오. 프로젝트를 카테고리별로 빠르게 탐색할 수 있습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NAKJUN | 노후 준비를 도와드리는 경제·IT 기획자" />
+  <meta property="og:description" content="금융 도메인 경험을 IT 서비스 기획으로 확장하는 포트폴리오." />
+  <!-- <meta property="og:image" content="assets/og-cover.png" /> -->
+  <!-- <link rel="icon" href="favicon.ico" /> -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ============================ 헤더 ============================ -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="#menu" class="menu-toggle" aria-label="목차 열기">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </a>
+      <a class="logo" href="#home">
+        <span class="logo-line1">TRADING</span>
+        <span class="logo-line2">NAKJUN</span>
+      </a>
+    </div>
+    <nav class="primary-nav" aria-label="주요 카테고리">
+      <ul>
+        <li><a href="#home">전체</a></li>
+        <li><a href="#p1">프로젝트 1</a></li>
+        <li><a href="#p2">프로젝트 2</a></li>
+        <li><a href="#p3">프로젝트 3</a></li>
+        <li><a href="#p4">증권사에서 맡아보고 싶은 프로젝트</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 서랍 배경(클릭 시 닫힘) -->
+  <a href="#home" class="drawer-overlay" aria-hidden="true"></a>
+
+  <!-- ======================= 좌측 서랍 목차(다크) ======================= -->
+  <!-- #menu 로 열고, 다른 링크(#p1 등) 클릭 시 :target 이 바뀌며 자동으로 닫힘 -->
+  <aside class="drawer" id="menu" aria-label="전체 목차">
+    <div class="drawer-head">
+      <span class="drawer-title">목차</span>
+      <a href="#home" class="drawer-close" aria-label="목차 닫기">×</a>
+    </div>
+    <nav class="drawer-tree">
+      <ul>
+        <li><a class="tree-parent" href="#p1">프로젝트 1 <span class="chev">▾</span></a>
+          <ul><li><a href="#p1-solve">문제 정의 및 해결</a></li><li><a href="#p1-result">결과물</a></li><li><a href="#p1-metric">상세지표</a></li></ul></li>
+        <li><a class="tree-parent" href="#p2">프로젝트 2 <span class="chev">▾</span></a>
+          <ul><li><a href="#p2-solve">문제 정의 및 해결</a></li><li><a href="#p2-result">결과물</a></li><li><a href="#p2-metric">상세지표</a></li></ul></li>
+        <li><a class="tree-parent" href="#p3">프로젝트 3 <span class="chev">▾</span></a>
+          <ul><li><a href="#p3-solve">문제 정의 및 해결</a></li><li><a href="#p3-result">결과물</a></li><li><a href="#p3-metric">상세지표</a></li></ul></li>
+        <li><a class="tree-parent" href="#p4"><span class="star">★</span> 증권사에서 맡아보고 싶은 프로젝트 <span class="chev">▾</span></a>
+          <ul><li><a href="#p4-idea">아이디어 도출</a></li><li><a href="#p4-biz">사업분석</a></li><li><a href="#p4-target">타깃설정</a></li><li><a href="#p4-func">기능정의서</a></li></ul></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- =================================================================
+         홈(전체)
+    ================================================================== -->
+    <section id="home" class="view">
+      <section class="profile" aria-labelledby="profile-heading">
+        <h1 id="profile-heading" class="visually-hidden">프로필</h1>
+        <figure class="profile-photo">
+          <img src="assets/profile.jpg" alt="프로필 사진" width="180" height="216" />
+          <figcaption>프로필 · 이름 / 나이 / 학력 등</figcaption>
+        </figure>
+        <div class="profile-intro">
+          <p class="profile-name">NAKJUN <span class="name-note">(닉네임 · 실명 교체 예정)</span></p>
+          <p class="tagline">
+            <span class="tagline-label">한 줄 소개</span>
+            노후 준비를 도와드리는
+            <mark class="keyword">경제</mark>·<mark class="keyword">IT</mark> <mark class="keyword">기획자</mark>
+          </p>
+        </div>
+      </section>
+
+      <section class="projects" aria-label="프로젝트 카테고리">
+        <article class="project-column">
+          <h2 class="column-title"><a href="#p1">프로젝트 1</a></h2>
+          <ul class="sub-list">
+            <li><a href="#p1-solve">문제 정의 및 해결</a></li>
+            <li><a href="#p1-result">결과물</a></li>
+            <li><a href="#p1-metric">상세지표</a></li>
+          </ul>
+        </article>
+        <article class="project-column">
+          <h2 class="column-title"><a href="#p2">프로젝트 2</a></h2>
+          <ul class="sub-list">
+            <li><a href="#p2-solve">문제 정의 및 해결</a></li>
+            <li><a href="#p2-result">결과물</a></li>
+            <li><a href="#p2-metric">상세지표</a></li>
+          </ul>
+        </article>
+        <article class="project-column">
+          <h2 class="column-title"><a href="#p3">프로젝트 3</a></h2>
+          <ul class="sub-list">
+            <li><a href="#p3-solve">문제 정의 및 해결</a></li>
+            <li><a href="#p3-result">결과물</a></li>
+            <li><a href="#p3-metric">상세지표</a></li>
+          </ul>
+        </article>
+        <article class="project-column featured">
+          <h2 class="column-title"><a href="#p4"><span class="star">★</span> 증권사에서 맡아보고 싶은 프로젝트</a></h2>
+          <ul class="sub-list">
+            <li><a href="#p4-idea">아이디어 도출</a></li>
+            <li><a href="#p4-biz">사업분석</a></li>
+            <li><a href="#p4-target">타깃설정</a></li>
+            <li><a href="#p4-func">기능정의서</a></li>
+          </ul>
+        </article>
+      </section>
+    </section>
+
+    <!-- =================================================================
+         상세 · 프로젝트 1
+    ================================================================== -->
+    <section id="p1" class="view project-view">
+      <div class="page-title-bar"><div class="inner"><h2>프로젝트 1</h2></div></div>
+
+      <nav class="detail-tabs" aria-label="프로젝트 상세 항목"><div class="inner">
+        <a class="tab-btn active" href="#p1">개요</a>
+        <a class="tab-btn" href="#p1-solve">문제 정의 및 해결</a>
+        <a class="tab-btn" href="#p1-result">결과물</a>
+        <a class="tab-btn" href="#p1-metric">상세지표</a>
+        <span class="tab-dl-wrap">
+          <input type="checkbox" id="p1-dl" class="dl-checkbox" />
+          <label for="p1-dl" class="tab-btn dl-tab">다운로드 <span class="caret" aria-hidden="true">▾</span></label>
+          <span class="tab-download-menu">
+            <a href="#"><span class="dm-ico">CSV</span> 데이터 다운로드</a>
+            <a href="#"><span class="dm-ico">XLS</span> Excel Add-in</a>
+            <a href="#"><span class="dm-ico">&lt;/&gt;</span> API 접근</a>
+          </span>
+        </span>
+      </div></nav>
+
+      <div class="detail-body">
+        <div class="detail-main">
+          <section id="p1-solve" class="doc-section">
+            <h3 class="lead">문제 정의 및 해결</h3>
+            <figure class="diagram"><!-- TODO: 도식화 이미지 -->［ 문제 정의 및 해결 도식화 이미지 자리 ］</figure>
+            <p class="overview-text">
+              자산배분을 처음 시작한 고객들은 첫 입금 후 30일 안에 이탈하는 경우가 많았습니다.
+              내부 데이터를 뜯어보니 이 구간에 해지가 집중돼 있었고, 회사가 "왜 장기 투자여야 하는지"를
+              충분히 전달하지 못한 것이 원인이라고 판단했습니다. 그래서 매달 오프라인 강의를 열어
+              분산투자·연금·절세 노후 설계를 5강으로 구성했고, 분야별 전문가를 초청해 신뢰를 쌓았습니다.
+              그 결과 강의에 참여한 고객의 30일 내 해지율은 미참여 고객 대비 절반 이상 낮아졌고,
+              강의 만족도는 10점 만점에 9점을 기록했습니다. 이 경험을 온라인 IT 서비스로 확장하는 것이 다음 목표입니다.
+            </p>
+          </section>
+
+          <section id="p1-result" class="doc-section">
+            <h3>결과물</h3>
+            <ul class="result-list">
+              <li class="result-item"><span class="result-name">결과물 1. word</span><a class="dl-btn" href="#">다운로드</a></li>
+              <li class="result-item"><span class="result-name">결과물 2. excel</span><a class="dl-btn" href="#">다운로드</a></li>
+              <li class="result-item"><span class="result-name">결과물 3. pdf</span><a class="dl-btn" href="#">다운로드</a></li>
+            </ul>
+          </section>
+
+          <section id="p1-metric" class="doc-section">
+            <h3>상세지표</h3>
+            <figure class="chart">
+              <div class="chart-toolbar">
+                <div class="ct-group">
+                  <span class="ct-emoji" aria-hidden="true">📅</span>
+                  <button type="button" class="ct-range">3Y</button><button type="button" class="ct-range">5Y</button>
+                  <button type="button" class="ct-range">10Y</button><button type="button" class="ct-range">MAX</button>
+                  <span class="ct-step" aria-hidden="true">⌐</span>
+                  
+                </div>
+                <div class="ct-group">
+                  <span class="ct-item" aria-hidden="true">☁️ Export</span>
+                  <span class="ct-item" aria-hidden="true">🗄️ API</span>
+                  <input type="checkbox" id="p1-kebab" class="kebab-checkbox" />
+                  <label for="p1-kebab" class="kebab" aria-label="차트 옵션 메뉴">⋮</label>
+                  <div class="kebab-menu">
+                    <a href="#">Fullscreen</a><a href="#">PNG Image</a><a href="#">SVG Image</a><a href="#">Embed</a><a href="#">Feedback</a>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-plot">
+                <svg viewBox="0 -8 680 258" class="chart-svg" role="img" aria-label="상세지표 예시 그래프">
+                  <g class="grid"><line x1="120" y1="20" x2="120" y2="210"></line><line x1="210" y1="20" x2="210" y2="210"></line><line x1="300" y1="20" x2="300" y2="210"></line><line x1="390" y1="20" x2="390" y2="210"></line><line x1="480" y1="20" x2="480" y2="210"></line><line x1="560" y1="20" x2="560" y2="210"></line></g>
+                  <polyline class="series" points="20,45 150,45 150,85 235,85 235,120 400,120 400,160 470,160 470,190 560,190 560,205 620,205"></polyline>
+                  <g class="axis-y"><text x="600" y="14" class="axis-unit">해지율(%)</text><text x="636" y="49">5.4</text><text x="636" y="89">5.0</text><text x="636" y="124">4.6</text><text x="636" y="164">4.2</text><text x="636" y="209">3.8</text></g>
+                  <g class="axis-x"><text x="120" y="234">Oct</text><text x="210" y="234">2025</text><text x="300" y="234">Apr</text><text x="390" y="234">Jul</text><text x="480" y="234">Oct</text><text x="560" y="234">2026</text></g>
+                </svg>
+              </div>
+              <figcaption class="chart-footer">
+                <span class="chart-source">프로젝트 1</span>
+                <span class="chart-toggle"><a href="#" class="active">Value</a><a href="#">Chg</a></span>
+              </figcaption>
+            </figure>
+            <table class="data-table">
+              <thead><tr><th scope="col">지표</th><th scope="col">시점</th><th scope="col">참고</th><th scope="col">실제</th><th scope="col">이전</th></tr></thead>
+              <tbody>
+                <tr><td>지표 A</td><td>2026-06-17</td><td>비고</td><td>—</td><td>—</td></tr>
+                <tr><td>지표 B</td><td>2026-07-29</td><td>비고</td><td>—</td><td>—</td></tr>
+                <tr><td>지표 C</td><td>2026-08-28</td><td>비고</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <aside class="detail-side" aria-label="관련 정보">
+          <section class="related">
+            <h3 class="side-title">관련 경력들 미리보기</h3>
+            <a class="related-card" href="#"><figure><img src="assets/related-1.jpg" alt="관련 경력 미리보기" width="280" height="160" /><figcaption>관련 경력 1</figcaption></figure></a>
+          </section>
+          <nav class="side-tree" aria-label="프로젝트 목차"><ul>
+            <li><a class="tree-parent" href="#p1">프로젝트 1 <span class="chev">▾</span></a><ul><li><a href="#p1-solve">문제 정의 및 해결</a></li><li><a href="#p1-result">결과물</a></li><li><a href="#p1-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p2">프로젝트 2 <span class="chev">▾</span></a><ul><li><a href="#p2-solve">문제 정의 및 해결</a></li><li><a href="#p2-result">결과물</a></li><li><a href="#p2-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p3">프로젝트 3 <span class="chev">▾</span></a><ul><li><a href="#p3-solve">문제 정의 및 해결</a></li><li><a href="#p3-result">결과물</a></li><li><a href="#p3-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p4"><span class="star">★</span> 증권사에서 맡아보고 싶은 프로젝트 <span class="chev">▾</span></a><ul><li><a href="#p4-idea">아이디어 도출</a></li><li><a href="#p4-biz">사업분석</a></li><li><a href="#p4-target">타깃설정</a></li><li><a href="#p4-func">기능정의서</a></li></ul></li>
+          </ul></nav>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         상세 · 프로젝트 2
+    ================================================================== -->
+    <section id="p2" class="view project-view">
+      <div class="page-title-bar"><div class="inner"><h2>프로젝트 2</h2></div></div>
+      <nav class="detail-tabs" aria-label="프로젝트 상세 항목"><div class="inner">
+        <a class="tab-btn active" href="#p2">개요</a>
+        <a class="tab-btn" href="#p2-solve">문제 정의 및 해결</a>
+        <a class="tab-btn" href="#p2-result">결과물</a>
+        <a class="tab-btn" href="#p2-metric">상세지표</a>
+        <span class="tab-dl-wrap">
+          <input type="checkbox" id="p2-dl" class="dl-checkbox" />
+          <label for="p2-dl" class="tab-btn dl-tab">다운로드 <span class="caret" aria-hidden="true">▾</span></label>
+          <span class="tab-download-menu">
+            <a href="#"><span class="dm-ico">CSV</span> 데이터 다운로드</a><a href="#"><span class="dm-ico">XLS</span> Excel Add-in</a><a href="#"><span class="dm-ico">&lt;/&gt;</span> API 접근</a>
+          </span>
+        </span>
+      </div></nav>
+      <div class="detail-body">
+        <div class="detail-main">
+          <section id="p2-solve" class="doc-section">
+            <h3 class="lead">문제 정의 및 해결</h3>
+            <figure class="diagram">［ 문제 정의 및 해결 도식화 이미지 자리 ］</figure>
+            <p class="overview-text">(문제 정의 및 해결 도식화에 대한 텍스트 형태의 자세한 설명이 들어갑니다.)</p>
+          </section>
+          <section id="p2-result" class="doc-section">
+            <h3>결과물</h3>
+            <ul class="result-list">
+              <li class="result-item"><span class="result-name">결과물 1. word</span><a class="dl-btn" href="#">다운로드</a></li>
+              <li class="result-item"><span class="result-name">결과물 2. excel</span><a class="dl-btn" href="#">다운로드</a></li>
+              <li class="result-item"><span class="result-name">결과물 3. pdf</span><a class="dl-btn" href="#">다운로드</a></li>
+            </ul>
+          </section>
+          <section id="p2-metric" class="doc-section">
+            <h3>상세지표</h3>
+            <figure class="chart">
+              <div class="chart-toolbar">
+                <div class="ct-group"><span class="ct-emoji" aria-hidden="true">📅</span><button type="button" class="ct-range">3Y</button><button type="button" class="ct-range">5Y</button><button type="button" class="ct-range">10Y</button><button type="button" class="ct-range">MAX</button><span class="ct-step" aria-hidden="true">⌐</span></div>
+                <div class="ct-group"><span class="ct-item" aria-hidden="true">☁️ Export</span><span class="ct-item" aria-hidden="true">🗄️ API</span>
+                  <input type="checkbox" id="p2-kebab" class="kebab-checkbox" /><label for="p2-kebab" class="kebab" aria-label="차트 옵션 메뉴">⋮</label>
+                  <div class="kebab-menu"><a href="#">Fullscreen</a><a href="#">PNG Image</a><a href="#">SVG Image</a><a href="#">Embed</a><a href="#">Feedback</a></div>
+                </div>
+              </div>
+              <div class="chart-plot">
+                <svg viewBox="0 -8 680 258" class="chart-svg" role="img" aria-label="상세지표 예시 그래프">
+                  <g class="grid"><line x1="120" y1="20" x2="120" y2="210"></line><line x1="210" y1="20" x2="210" y2="210"></line><line x1="300" y1="20" x2="300" y2="210"></line><line x1="390" y1="20" x2="390" y2="210"></line><line x1="480" y1="20" x2="480" y2="210"></line><line x1="560" y1="20" x2="560" y2="210"></line></g>
+                  <polyline class="series" points="20,45 150,45 150,85 235,85 235,120 400,120 400,160 470,160 470,190 560,190 560,205 620,205"></polyline>
+                  <g class="axis-y"><text x="600" y="14" class="axis-unit">해지율(%)</text><text x="636" y="49">5.4</text><text x="636" y="89">5.0</text><text x="636" y="124">4.6</text><text x="636" y="164">4.2</text><text x="636" y="209">3.8</text></g>
+                  <g class="axis-x"><text x="120" y="234">Oct</text><text x="210" y="234">2025</text><text x="300" y="234">Apr</text><text x="390" y="234">Jul</text><text x="480" y="234">Oct</text><text x="560" y="234">2026</text></g>
+                </svg>
+              </div>
+              <figcaption class="chart-footer"><span class="chart-source">프로젝트 2</span><span class="chart-toggle"><a href="#" class="active">Value</a><a href="#">Chg</a></span></figcaption>
+            </figure>
+            <table class="data-table">
+              <thead><tr><th scope="col">지표</th><th scope="col">시점</th><th scope="col">참고</th><th scope="col">실제</th><th scope="col">이전</th></tr></thead>
+              <tbody><tr><td>지표 A</td><td>2026-06-17</td><td>비고</td><td>—</td><td>—</td></tr><tr><td>지표 B</td><td>2026-07-29</td><td>비고</td><td>—</td><td>—</td></tr><tr><td>지표 C</td><td>2026-08-28</td><td>비고</td><td>—</td><td>—</td></tr></tbody>
+            </table>
+          </section>
+        </div>
+        <aside class="detail-side" aria-label="관련 정보">
+          <section class="related"><h3 class="side-title">관련 경력들 미리보기</h3><a class="related-card" href="#"><figure><img src="assets/related-1.jpg" alt="관련 경력 미리보기" width="280" height="160" /><figcaption>관련 경력 1</figcaption></figure></a></section>
+          <nav class="side-tree" aria-label="프로젝트 목차"><ul>
+            <li><a class="tree-parent" href="#p1">프로젝트 1 <span class="chev">▾</span></a><ul><li><a href="#p1-solve">문제 정의 및 해결</a></li><li><a href="#p1-result">결과물</a></li><li><a href="#p1-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p2">프로젝트 2 <span class="chev">▾</span></a><ul><li><a href="#p2-solve">문제 정의 및 해결</a></li><li><a href="#p2-result">결과물</a></li><li><a href="#p2-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p3">프로젝트 3 <span class="chev">▾</span></a><ul><li><a href="#p3-solve">문제 정의 및 해결</a></li><li><a href="#p3-result">결과물</a></li><li><a href="#p3-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p4"><span class="star">★</span> 증권사에서 맡아보고 싶은 프로젝트 <span class="chev">▾</span></a><ul><li><a href="#p4-idea">아이디어 도출</a></li><li><a href="#p4-biz">사업분석</a></li><li><a href="#p4-target">타깃설정</a></li><li><a href="#p4-func">기능정의서</a></li></ul></li>
+          </ul></nav>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         상세 · 프로젝트 3
+    ================================================================== -->
+    <section id="p3" class="view project-view">
+      <div class="page-title-bar"><div class="inner"><h2>프로젝트 3</h2></div></div>
+      <nav class="detail-tabs" aria-label="프로젝트 상세 항목"><div class="inner">
+        <a class="tab-btn active" href="#p3">개요</a>
+        <a class="tab-btn" href="#p3-solve">문제 정의 및 해결</a>
+        <a class="tab-btn" href="#p3-result">결과물</a>
+        <a class="tab-btn" href="#p3-metric">상세지표</a>
+        <span class="tab-dl-wrap">
+          <input type="checkbox" id="p3-dl" class="dl-checkbox" />
+          <label for="p3-dl" class="tab-btn dl-tab">다운로드 <span class="caret" aria-hidden="true">▾</span></label>
+          <span class="tab-download-menu">
+            <a href="#"><span class="dm-ico">CSV</span> 데이터 다운로드</a><a href="#"><span class="dm-ico">XLS</span> Excel Add-in</a><a href="#"><span class="dm-ico">&lt;/&gt;</span> API 접근</a>
+          </span>
+        </span>
+      </div></nav>
+      <div class="detail-body">
+        <div class="detail-main">
+          <section id="p3-solve" class="doc-section">
+            <h3 class="lead">문제 정의 및 해결</h3>
+            <figure class="diagram">［ 문제 정의 및 해결 도식화 이미지 자리 ］</figure>
+            <p class="overview-text">(문제 정의 및 해결 도식화에 대한 텍스트 형태의 자세한 설명이 들어갑니다.)</p>
+          </section>
+          <section id="p3-result" class="doc-section">
+            <h3>결과물</h3>
+            <ul class="result-list">
+              <li class="result-item"><span class="result-name">결과물 1. word</span><a class="dl-btn" href="#">다운로드</a></li>
+              <li class="result-item"><span class="result-name">결과물 2. excel</span><a class="dl-btn" href="#">다운로드</a></li>
+              <li class="result-item"><span class="result-name">결과물 3. pdf</span><a class="dl-btn" href="#">다운로드</a></li>
+            </ul>
+          </section>
+          <section id="p3-metric" class="doc-section">
+            <h3>상세지표</h3>
+            <figure class="chart">
+              <div class="chart-toolbar">
+                <div class="ct-group"><span class="ct-emoji" aria-hidden="true">📅</span><button type="button" class="ct-range">3Y</button><button type="button" class="ct-range">5Y</button><button type="button" class="ct-range">10Y</button><button type="button" class="ct-range">MAX</button><span class="ct-step" aria-hidden="true">⌐</span></div>
+                <div class="ct-group"><span class="ct-item" aria-hidden="true">☁️ Export</span><span class="ct-item" aria-hidden="true">🗄️ API</span>
+                  <input type="checkbox" id="p3-kebab" class="kebab-checkbox" /><label for="p3-kebab" class="kebab" aria-label="차트 옵션 메뉴">⋮</label>
+                  <div class="kebab-menu"><a href="#">Fullscreen</a><a href="#">PNG Image</a><a href="#">SVG Image</a><a href="#">Embed</a><a href="#">Feedback</a></div>
+                </div>
+              </div>
+              <div class="chart-plot">
+                <svg viewBox="0 -8 680 258" class="chart-svg" role="img" aria-label="상세지표 예시 그래프">
+                  <g class="grid"><line x1="120" y1="20" x2="120" y2="210"></line><line x1="210" y1="20" x2="210" y2="210"></line><line x1="300" y1="20" x2="300" y2="210"></line><line x1="390" y1="20" x2="390" y2="210"></line><line x1="480" y1="20" x2="480" y2="210"></line><line x1="560" y1="20" x2="560" y2="210"></line></g>
+                  <polyline class="series" points="20,45 150,45 150,85 235,85 235,120 400,120 400,160 470,160 470,190 560,190 560,205 620,205"></polyline>
+                  <g class="axis-y"><text x="600" y="14" class="axis-unit">해지율(%)</text><text x="636" y="49">5.4</text><text x="636" y="89">5.0</text><text x="636" y="124">4.6</text><text x="636" y="164">4.2</text><text x="636" y="209">3.8</text></g>
+                  <g class="axis-x"><text x="120" y="234">Oct</text><text x="210" y="234">2025</text><text x="300" y="234">Apr</text><text x="390" y="234">Jul</text><text x="480" y="234">Oct</text><text x="560" y="234">2026</text></g>
+                </svg>
+              </div>
+              <figcaption class="chart-footer"><span class="chart-source">프로젝트 3</span><span class="chart-toggle"><a href="#" class="active">Value</a><a href="#">Chg</a></span></figcaption>
+            </figure>
+            <table class="data-table">
+              <thead><tr><th scope="col">지표</th><th scope="col">시점</th><th scope="col">참고</th><th scope="col">실제</th><th scope="col">이전</th></tr></thead>
+              <tbody><tr><td>지표 A</td><td>2026-06-17</td><td>비고</td><td>—</td><td>—</td></tr><tr><td>지표 B</td><td>2026-07-29</td><td>비고</td><td>—</td><td>—</td></tr><tr><td>지표 C</td><td>2026-08-28</td><td>비고</td><td>—</td><td>—</td></tr></tbody>
+            </table>
+          </section>
+        </div>
+        <aside class="detail-side" aria-label="관련 정보">
+          <section class="related"><h3 class="side-title">관련 경력들 미리보기</h3><a class="related-card" href="#"><figure><img src="assets/related-1.jpg" alt="관련 경력 미리보기" width="280" height="160" /><figcaption>관련 경력 1</figcaption></figure></a></section>
+          <nav class="side-tree" aria-label="프로젝트 목차"><ul>
+            <li><a class="tree-parent" href="#p1">프로젝트 1 <span class="chev">▾</span></a><ul><li><a href="#p1-solve">문제 정의 및 해결</a></li><li><a href="#p1-result">결과물</a></li><li><a href="#p1-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p2">프로젝트 2 <span class="chev">▾</span></a><ul><li><a href="#p2-solve">문제 정의 및 해결</a></li><li><a href="#p2-result">결과물</a></li><li><a href="#p2-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p3">프로젝트 3 <span class="chev">▾</span></a><ul><li><a href="#p3-solve">문제 정의 및 해결</a></li><li><a href="#p3-result">결과물</a></li><li><a href="#p3-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p4"><span class="star">★</span> 증권사에서 맡아보고 싶은 프로젝트 <span class="chev">▾</span></a><ul><li><a href="#p4-idea">아이디어 도출</a></li><li><a href="#p4-biz">사업분석</a></li><li><a href="#p4-target">타깃설정</a></li><li><a href="#p4-func">기능정의서</a></li></ul></li>
+          </ul></nav>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         상세 · 증권사에서 맡아보고 싶은 프로젝트
+    ================================================================== -->
+    <section id="p4" class="view project-view">
+      <div class="page-title-bar"><div class="inner"><h2><span class="star">★</span> 증권사에서 맡아보고 싶은 프로젝트</h2></div></div>
+      <nav class="detail-tabs" aria-label="프로젝트 상세 항목"><div class="inner">
+        <a class="tab-btn active" href="#p4">개요</a>
+        <a class="tab-btn" href="#p4-idea">아이디어 도출</a>
+        <a class="tab-btn" href="#p4-biz">사업분석</a>
+        <a class="tab-btn" href="#p4-target">타깃설정</a>
+        <a class="tab-btn" href="#p4-func">기능정의서</a>
+      </div></nav>
+      <div class="detail-body">
+        <div class="detail-main">
+          <section id="p4-idea" class="doc-section">
+            <h3 class="lead">아이디어 도출</h3>
+            <p class="overview-text">(아이디어 도출 내용이 들어갑니다.)</p>
+          </section>
+          <section id="p4-biz" class="doc-section">
+            <h3 class="lead">사업분석</h3>
+            <p class="overview-text">(사업분석 내용이 들어갑니다.)</p>
+          </section>
+          <section id="p4-target" class="doc-section">
+            <h3 class="lead">타깃설정</h3>
+            <p class="overview-text">(타깃설정 내용이 들어갑니다.)</p>
+          </section>
+          <section id="p4-func" class="doc-section">
+            <h3 class="lead">기능정의서</h3>
+            <p class="overview-text">(기능정의서 내용이 들어갑니다.)</p>
+          </section>
+        </div>
+        <aside class="detail-side" aria-label="관련 정보">
+          <section class="related"><h3 class="side-title">관련 경력들 미리보기</h3><a class="related-card" href="#"><figure><img src="assets/related-1.jpg" alt="관련 경력 미리보기" width="280" height="160" /><figcaption>관련 경력 1</figcaption></figure></a></section>
+          <nav class="side-tree" aria-label="프로젝트 목차"><ul>
+            <li><a class="tree-parent" href="#p1">프로젝트 1 <span class="chev">▾</span></a><ul><li><a href="#p1-solve">문제 정의 및 해결</a></li><li><a href="#p1-result">결과물</a></li><li><a href="#p1-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p2">프로젝트 2 <span class="chev">▾</span></a><ul><li><a href="#p2-solve">문제 정의 및 해결</a></li><li><a href="#p2-result">결과물</a></li><li><a href="#p2-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p3">프로젝트 3 <span class="chev">▾</span></a><ul><li><a href="#p3-solve">문제 정의 및 해결</a></li><li><a href="#p3-result">결과물</a></li><li><a href="#p3-metric">상세지표</a></li></ul></li>
+            <li><a class="tree-parent" href="#p4"><span class="star">★</span> 증권사에서 맡아보고 싶은 프로젝트 <span class="chev">▾</span></a><ul><li><a href="#p4-idea">아이디어 도출</a></li><li><a href="#p4-biz">사업분석</a></li><li><a href="#p4-target">타깃설정</a></li><li><a href="#p4-func">기능정의서</a></li></ul></li>
+          </ul></nav>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>연락처 — <a class="contact-link" href="mailto:example@email.com">example@email.com</a></p>
+    <p class="copyright">© 2026 NAKJUN Portfolio</p>
+  </footer>
+</body>
+</html>
